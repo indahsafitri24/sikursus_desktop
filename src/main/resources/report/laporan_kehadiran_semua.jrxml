@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_kehadiran_semua" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SIKURSUS MySQL"/>
+	<queryString>
+		<![CDATA[SELECT h.id_kehadiran, h.id_pendaftaran, h.pertemuan, h.tanggal, h.status, h.keterangan,
+    ps.nim, ps.nama AS nama_peserta, k.nama_kelas, kr.nama_kursus
+FROM kehadiran h
+INNER JOIN pendaftaran p ON p.id_pendaftaran = h.id_pendaftaran
+INNER JOIN peserta ps ON ps.id_peserta = p.id_peserta
+INNER JOIN kelas k ON k.id_kelas = p.id_kelas
+INNER JOIN kursus kr ON kr.id_kursus = k.id_kursus
+ORDER BY ps.nama ASC, k.nama_kelas ASC, h.pertemuan ASC]]>
+	</queryString>
+	<field name="id_kehadiran" class="java.lang.Integer"/>
+	<field name="id_pendaftaran" class="java.lang.Integer"/>
+	<field name="pertemuan" class="java.lang.Integer"/>
+	<field name="tanggal" class="java.sql.Date"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="keterangan" class="java.lang.String"/>
+	<field name="nim" class="java.lang.String"/>
+	<field name="nama_peserta" class="java.lang.String"/>
+	<field name="nama_kelas" class="java.lang.String"/>
+	<field name="nama_kursus" class="java.lang.String"/>
+	<variable name="V_HADIR" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["HADIR".equals($F{status}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="V_IZIN" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["IZIN".equals($F{status}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="V_SAKIT" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["SAKIT".equals($F{status}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="V_ALPA" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["ALPA".equals($F{status}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+<title>
+<band height="62">
+<staticText><reportElement x="0" y="4" width="802" height="28"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="16" isBold="true"/></textElement><text><![CDATA[LAPORAN KEHADIRAN PESERTA]]></text></staticText>
+<staticText><reportElement x="0" y="34" width="802" height="18"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="10"/></textElement><text><![CDATA[SIKURSUS Desktop - Pemrograman Berorientasi Objek]]></text></staticText>
+<line><reportElement x="0" y="58" width="802" height="1"/><graphicElement><pen lineWidth="0.5"/></graphicElement></line>
+</band>
+</title>
+<columnHeader>
+<band height="24">
+<staticText><reportElement mode="Opaque" x="0" y="0" width="30" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[No]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="30" y="0" width="70" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[NIM]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="100" y="0" width="150" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[Peserta]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="250" y="0" width="90" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[Kelas]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="340" y="0" width="70" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[Pertemuan]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="410" y="0" width="80" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[Tanggal]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="490" y="0" width="70" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[Status]]></text></staticText>
+<staticText><reportElement mode="Opaque" x="560" y="0" width="242" height="24" backcolor="#DDEFE9"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[Keterangan]]></text></staticText>
+</band>
+</columnHeader>
+<detail>
+<band height="22">
+<textField isBlankWhenNull="true"><reportElement x="0" y="0" width="30" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="30" y="0" width="70" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{nim}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="100" y="0" width="150" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{nama_peserta}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="250" y="0" width="90" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{nama_kelas}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true"><reportElement x="340" y="0" width="70" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{pertemuan}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true" pattern="yyyy-MM-dd"><reportElement x="410" y="0" width="80" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true"><reportElement x="490" y="0" width="70" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="560" y="0" width="242" height="22"/><box leftPadding="3" rightPadding="3"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="9"/></textElement><textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression></textField>
+</band>
+</detail>
+<pageFooter>
+<band height="24">
+<line><reportElement x="0" y="0" width="802" height="1"/><graphicElement><pen lineWidth="0.5"/></graphicElement></line>
+<textField isBlankWhenNull="true"><reportElement x="0" y="4" width="300" height="18"/><textElement textAlignment="Left" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA["Dicetak: " + new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true"><reportElement x="652" y="4" width="150" height="18"/><textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression></textField>
+</band>
+</pageFooter>
+<summary>
+<band height="26">
+<textField isBlankWhenNull="true"><reportElement x="0" y="6" width="300" height="18"/><textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><textFieldExpression><![CDATA["Total catatan kehadiran: " + $V{REPORT_COUNT}]]></textFieldExpression></textField>
+<textField isBlankWhenNull="true"><reportElement x="300" y="6" width="502" height="18"/><textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><textFieldExpression><![CDATA["Hadir: " + $V{V_HADIR} + "     Izin: " + $V{V_IZIN} + "     Sakit: " + $V{V_SAKIT} + "     Alpa: " + $V{V_ALPA}]]></textFieldExpression></textField>
+</band>
+</summary>
+</jasperReport>

@@ -1284,6 +1284,10 @@ public class KelasFrame extends JFrame {
     private void delete() {
 
         if (selected < 0) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih data kelas pada tabel terlebih dahulu."
+            );
             return;
         }
 

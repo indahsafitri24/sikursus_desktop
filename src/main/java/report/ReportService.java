@@ -78,6 +78,21 @@ public final class ReportService {
         show(parent, "kuitansi_pembayaran", params);
     }
 
+    // ===== [BARU] Laporan kehadiran =====
+    public static void showKehadiranSemua(Component parent) {
+        show(parent, "laporan_kehadiran_semua", new HashMap<String, Object>());
+    }
+
+    // Rekap kehadiran satu peserta (satu pendaftaran)
+    public static void showKehadiranPeserta(Component parent, int idPendaftaran) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("P_ID_PENDAFTARAN", idPendaftaran);
+
+        System.out.println("ID pendaftaran dikirim ke report kehadiran: " + idPendaftaran);
+
+        show(parent, "laporan_kehadiran", params);
+    }
+
     private static void show(Component parent, String baseName, Map<String, Object> params) {
 
         try (Connection conn = Database.getConnection()) {

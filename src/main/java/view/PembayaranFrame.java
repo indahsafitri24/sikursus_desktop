@@ -1288,6 +1288,14 @@ public class PembayaranFrame extends JFrame {
         try {
 
             dao.insert(data());
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data pembayaran berhasil disimpan.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
             load("");
             clear();
 
@@ -1310,6 +1318,14 @@ public class PembayaranFrame extends JFrame {
         try {
 
             dao.update(data());
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data pembayaran berhasil diubah.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
             load("");
             clear();
 
@@ -1324,6 +1340,10 @@ public class PembayaranFrame extends JFrame {
     private void delete() {
 
         if (selected < 0) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih data pembayaran pada tabel terlebih dahulu."
+            );
             return;
         }
 
@@ -1339,6 +1359,14 @@ public class PembayaranFrame extends JFrame {
         try {
 
             dao.delete(selected);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data pembayaran berhasil dihapus.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
             load("");
             clear();
 

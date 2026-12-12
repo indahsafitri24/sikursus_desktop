@@ -104,6 +104,10 @@ public class DashboardFrame extends JFrame {
     private static final Color ACCENT_TEAL =
             new Color(45, 120, 120);
 
+    // [BARU] aksen kartu Kehadiran
+    private static final Color ACCENT_INDIGO =
+            new Color(84, 98, 140);
+
     // UKURAN IKON MENU (piksel)
 
     private static final int MENU_ICON_SIZE = 20;
@@ -832,8 +836,9 @@ public class DashboardFrame extends JFrame {
         );
         UIManager.put("ToolTip.font", regular(11));
 
+        // [DIUBAH] 2 x 3 menjadi 2 x 4 agar muat 7 kartu modul
         JPanel flowPanel = new JPanel(
-                new GridLayout(2, 3, 12, 12)
+                new GridLayout(2, 4, 12, 12)
         );
 
         flowPanel.setOpaque(false);
@@ -907,6 +912,19 @@ public class DashboardFrame extends JFrame {
                 () -> WindowManager.open(
                         PembayaranFrame.class,
                         PembayaranFrame::new
+                )
+        ));
+
+        // [BARU] UAS III - kartu modul Kehadiran
+        flowPanel.add(createModuleCard(
+                "KEHADIRAN",
+                "Kehadiran",
+                "Catat absensi peserta per pertemuan",
+                ACCENT_INDIGO,
+                false,
+                () -> WindowManager.open(
+                        KehadiranFrame.class,
+                        KehadiranFrame::new
                 )
         ));
 
@@ -1323,9 +1341,11 @@ public class DashboardFrame extends JFrame {
 
         JMenuItem reg = createMenuItem("Pendaftaran");
         JMenuItem pay = createMenuItem("Pembayaran");
+        JMenuItem att = createMenuItem("Kehadiran");   // [BARU]
 
         trx.add(reg);
         trx.add(pay);
+        trx.add(att);                                  // [BARU]
 
         // LAPORAN
 
@@ -1419,6 +1439,14 @@ public class DashboardFrame extends JFrame {
                 )
         );
 
+        // [BARU] UAS III - menu Kehadiran
+        att.addActionListener(
+                e -> WindowManager.open(
+                        KehadiranFrame.class,
+                        KehadiranFrame::new
+                )
+        );
+
         // EVENT LAPORAN
 
         rp.addActionListener(
@@ -1479,6 +1507,12 @@ public class DashboardFrame extends JFrame {
         // transaksi
         reg.setIcon(loadMenuIcon("pendaftaran"));
         pay.setIcon(loadMenuIcon("pembayaran"));
+
+        // [BARU] pakai kehadiran.png jika ada, jika tidak pakai ikon pendaftaran
+        ImageIcon iconKehadiran = loadMenuIcon("kehadiran");
+        att.setIcon(iconKehadiran != null
+                ? iconKehadiran
+                : loadMenuIcon("pendaftaran"));
 
         // laporan
         rp.setIcon(loadMenuIcon("laporan_peserta"));

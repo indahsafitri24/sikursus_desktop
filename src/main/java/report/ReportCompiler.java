@@ -11,7 +11,10 @@ public class ReportCompiler {
         "laporan_pendaftaran_semua",
         "laporan_pendaftaran",
         "laporan_pembayaran_semua",
-        "laporan_pembayaran"
+        "laporan_pembayaran",
+        "kuitansi_pembayaran",  // [BARU] UAS II - kuitansi per pembayaran
+        "laporan_kehadiran",        // [BARU] rekap kehadiran satu peserta
+        "laporan_kehadiran_semua"   // [BARU] semua data kehadiran
 
     };
 

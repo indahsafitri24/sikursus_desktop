@@ -11,8 +11,6 @@ public final class UserSeeder {
     private UserSeeder() {}
 
     public static void ensureDemoUsers() throws SQLException {
-        ensure("admin_demo", "Demo#2026".toCharArray(), "ADMIN");
-        ensure("operator_demo", "Demo#2026".toCharArray(), "OPERATOR");
         ensure("admin", "Admin@123".toCharArray(), "ADMIN");
         ensure("operator", "Operator@123".toCharArray(), "OPERATOR");
     }

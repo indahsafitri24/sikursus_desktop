@@ -1254,6 +1254,14 @@ public class PendaftaranFrame extends JFrame {
 
             dao.insert(data());
 
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data pendaftaran berhasil disimpan.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+
             load("");
             clear();
 
@@ -1281,6 +1289,14 @@ public class PendaftaranFrame extends JFrame {
 
             dao.update(data());
 
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data pendaftaran berhasil diubah.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+
             load("");
             clear();
 
@@ -1295,6 +1311,10 @@ public class PendaftaranFrame extends JFrame {
     private void delete() {
 
         if (selected < 0) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih data pendaftaran pada tabel terlebih dahulu."
+            );
             return;
         }
 
@@ -1311,6 +1331,14 @@ public class PendaftaranFrame extends JFrame {
         try {
 
             dao.delete(selected);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data pendaftaran berhasil dihapus.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
 
             load("");
             clear();
